@@ -1,0 +1,377 @@
+/* =====================================================
+   TACTICAL NAVAL COMBAT
+   Main Stylesheet
+   ===================================================== */
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --ocean-dark: #071b33;
+    --ocean-medium: #0b3558;
+    --ocean-light: #176b91;
+    --cyan: #42d9f5;
+    --white: #f1f7ff;
+    --muted: #a9c0d5;
+    --red: #ef5350;
+    --green: #39d98a;
+    --panel: rgba(7, 25, 45, 0.88);
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--white);
+
+    background-image:
+        linear-gradient(
+            rgba(3, 16, 33, 0.78),
+            rgba(3, 24, 44, 0.82)
+        ),
+        url("../assets/images/ocean-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* GENERAL */
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* HEADER */
+.game-header {
+    text-align: center;
+    margin: 0 auto 30px;
+}
+
+.game-header h1 {
+    font-size: clamp(28px, 5vw, 46px);
+    color: var(--cyan);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(66, 217, 245, 0.5);
+}
+
+.game-header p {
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* TURN INDICATOR */
+#turn-indicator {
+    width: fit-content;
+    max-width: 100%;
+    margin: 10px auto 0;
+    padding: 12px 25px;
+    border: 1px solid var(--cyan);
+    border-radius: 8px;
+    background: rgba(4, 30, 52, 0.85);
+    color: var(--cyan);
+    font-weight: bold;
+    text-align: center;
+}
+
+/* GAME LAYOUT */
+.arena-container {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: start;
+}
+
+/* BOARD PANEL */
+.board-panel {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid rgba(66, 217, 245, 0.3);
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+}
+
+/* PANEL HEADING */
+.panel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.panel-top h2 {
+    color: var(--cyan);
+    font-size: 19px;
+}
+
+.panel-top span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.panel-top strong {
+    color: var(--white);
+}
+
+/* GAME BOARD */
+.ocean-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+    width: min(100%, 440px);
+    margin: 0 auto;
+    aspect-ratio: 1 / 1;
+}
+
+/* CELL */
+.cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+
+    border: 1px solid rgba(110, 218, 255, 0.25);
+    border-radius: 4px;
+    background: rgba(18, 105, 145, 0.65);
+
+    transition: background 0.2s ease, border 0.2s ease;
+}
+
+#board-bot .cell:hover {
+    background: rgba(42, 170, 210, 0.75);
+    border-color: var(--cyan);
+}
+
+/* SHIP IMAGE */
+.cell img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* HIT */
+.cell-hit {
+    background: rgba(190, 45, 45, 0.75);
+    border-color: var(--red);
+}
+
+/* MISS */
+.cell-miss {
+    background: rgba(120, 170, 190, 0.35);
+    border-color: #a8d7e8;
+}
+
+/* BATTLE EFFECT IMAGE */
+.battle-effect {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 5;
+    animation: battleEffect 0.7s ease-out forwards;
+}
+
+@keyframes battleEffect {
+    0% {
+        transform: scale(0.35);
+        opacity: 0;
+    }
+
+    35% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.95;
+    }
+}
+
+/* CONTROL SECTION */
+.control-section {
+    width: min(1200px, 100%);
+    margin: 25px auto 0;
+    padding: 22px;
+    border: 1px solid rgba(66, 217, 245, 0.3);
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.control-section h3 {
+    margin-bottom: 15px;
+    color: var(--cyan);
+    text-align: center;
+}
+
+/* STATISTICS */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.stat-card {
+    padding: 15px 8px;
+    text-align: center;
+    border: 1px solid rgba(66, 217, 245, 0.25);
+    border-radius: 9px;
+    background: rgba(4, 30, 52, 0.85);
+}
+
+.stat-card span {
+    display: block;
+    color: var(--cyan);
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.stat-card p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* BUTTONS */
+.btn-primary {
+    display: block;
+    margin: 22px auto;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #087da5, #16b8d4);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(22, 184, 212, 0.4);
+}
+
+/* BATTLE LOG */
+.log-wrapper {
+    margin-top: 20px;
+}
+
+#battle-log {
+    max-height: 180px;
+    overflow-y: auto;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.25);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* RESULT MODAL */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-card {
+    width: min(420px, 100%);
+    padding: 35px;
+    text-align: center;
+
+    border: 1px solid var(--cyan);
+    border-radius: 15px;
+    background: #09243e;
+
+    box-shadow: 0 0 35px rgba(66, 217, 245, 0.2);
+}
+
+#modal-title {
+    margin-bottom: 15px;
+    color: var(--cyan);
+    font-size: 28px;
+}
+
+#modal-message {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* SCROLLBAR */
+#battle-log::-webkit-scrollbar {
+    width: 6px;
+}
+
+#battle-log::-webkit-scrollbar-thumb {
+    background: var(--ocean-light);
+    border-radius: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .arena-container {
+        grid-template-columns: 1fr;
+    }
+
+    .board-panel {
+        padding: 16px;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 400px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .board-panel,
+    .control-section {
+        padding: 12px;
+    }
+
+    .ocean-grid {
+        gap: 2px;
+    }
+
+    .game-header h1 {
+        letter-spacing: 1px;
+    }
+
+    .panel-top h2 {
+        font-size: 16px;
+    }
+}
